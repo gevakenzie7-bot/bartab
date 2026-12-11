@@ -26,7 +26,7 @@ import (
 )
 
 // testPkgPath must match gnomod.toml: the realm address is derived from it.
-const testPkgPath = "gno.land/r/demo/bartab"
+const testPkgPath = "gno.land/r/g169pu0r6mamx0rv2geqv22g2v5fcgrsn6hqh5x0/bartab"
 
 // addr returns a deterministic test address for a name.
 func addr(name string) address {

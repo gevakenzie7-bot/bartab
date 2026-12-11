@@ -513,7 +513,7 @@ func RealmBalance() int64 {
 
 // pkgPath is this realm's package path. It is set in gnomod.toml and must
 // be updated to gno.land/r/<deployer-address>/bartab on deployment.
-const pkgPath = "gno.land/r/demo/bartab"
+const pkgPath = "gno.land/r/g169pu0r6mamx0rv2geqv22g2v5fcgrsn6hqh5x0/bartab"
 
 // ---------------------------------------------------------------------------
 // Render

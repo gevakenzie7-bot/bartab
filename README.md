@@ -208,6 +208,18 @@ output and every transaction hash is real. Narration is an AI voice.
 
 [demo/bartab-demo.mp4](demo/bartab-demo.mp4)
 
+> **Demo v2 (92 seconds, in review — not yet in the DoraHacks submission):**
+> [demo/bartab-demo-v2.mp4](demo/bartab-demo-v2.mp4) — same live demo data,
+> rebuilt with 9 slides, animated transitions, an animated escrow bar and
+> counter, checkmarks popping in as each friend pays, real photos of friends
+> sharing a meal, and 3 short Pexels b-roll clips (friends celebrating,
+> stacked hands, a joyful laugh) between slides. Narration is the same AI
+> voice at a warmer pace, with light generated music. Closing line:
+> "Split the bill, not the friendship — try BarTab." The photos and clips
+> are free-to-use stock (Pexels) of people who are not BarTab users and do
+> not endorse it — see [demo/CREDITS-v2.md](demo/CREDITS-v2.md). Like v1,
+> this is a narrated walkthrough of real realm state, not a screen recording.
+
 1. Three friends, one dinner bill. Alice creates tab "Bukber" on-chain.
 2. Alice adds Bob and Carol; adds the 900000 ugnot bill, split equal.
 3. Bob pays 300000, Carol pays 300000 — Render shows who still owes.

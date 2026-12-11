@@ -16,6 +16,27 @@ There was no split-bill realm on the Onyx testnet when this was built, and a
 multi-party money flow is exactly the kind of thing that exercises the
 banker properly — which is why BarTab is the Gnome Tavern entry.
 
+## Live on the Onyx testnet
+
+- **Realm:** https://onyx.testnets.gno.land/r/g169pu0r6mamx0rv2geqv22g2v5fcgrsn6hqh5x0/bartab
+- **Demo video (89 seconds, narrated walkthrough of the live realm state):**
+  [demo/bartab-demo.mp4](demo/bartab-demo.mp4)
+- **Deploy tx:** `MLk9QuRdpu+1Oz1phmkG6R4PLgoQkLTR2r4TxY7VTkM=` (height 1776877)
+
+The demo ran for real on testnet (tab #2, "Bukber"): Alice created the tab,
+added Bob and Carol, recorded a 900000 ugnot bill split equally, each member
+paid exactly 300000 ugnot into escrow, then Alice settled — the realm paid
+900000 ugnot to the payer and the realm balance is 0. `TabStatus(2)` is
+`"Settled"` and all three members show `paid in full`.
+
+Demo transactions: AddMember Carol
+`uPU1YdrfiWajKeJWF459W4BPzepYuaSXPNKEMEkukds=`, AddExpense
+`ClwGCwTyp4GDpQejZOMSCawfNAWML90pU0KH/6bgzQA=`, PayShare Bob
+`Y0jzPKwWDs8CiFBBUl9T0Pu7ZhhmN284RNjUhihbPpY=`, PayShare Carol
+`yifXyTPUkDcclfYZcf/0tZfph9uL6yPRiUt9BwKtRuQ=`, PayShare Alice
+`74apsKQevHu36CX8uvJyurdaGchmaOvwCG5Tent6lkc=`, Settle
+`YjQ19WCnlwCAIO97EOKRWdmjf0NmqzWfxcGL/XOPqWM=` (height 1777399).
+
 ## How it works
 
 ```
@@ -161,17 +182,31 @@ with `Escrow paid out: 900000 ugnot` to the payer.
    `pkgPath` const in `bartab.gno`, replace `gno.land/r/demo/bartab` with
    `gno.land/r/<your-g1-address>/bartab`.
 4. **Check and deploy:**
+
    ```sh
    gno lint ./... && gno test ./...
    gnokey maketx addpkg <name> --remote https://rpc.testnets.gno.land \
-     --chainid onyx --gas-fee 10000000ugnot --gas-wanted 20000000 \
+     --chainid onyx-1 --gas-fee 50000000ugnot --gas-wanted 100000000 \
+     --simulate skip \
      --pkgpath gno.land/r/<your-g1-address>/bartab --pkgdir .
    ```
+
+   Notes from the live deploy: the chain id is `onyx-1` (not `onyx`), and
+   `addpkg` really needs ~56M gas, so the 100M gas-wanted is not generous —
+   it is required. Gno charges the *full declared* `--gas-fee` whether the
+   transaction succeeds or fails, so keep declared fees as low as the gas
+   actually needs (plain realm calls use ~3.3M gas).
 5. **Verify:** open
    `https://onyx.testnets.gno.land/r/<your-g1-address>/bartab` and run the
    demo flow below.
 
-## Demo plan (video, ~2 minutes)
+## Demo (recorded, 89 seconds)
+
+The video is a narrated walkthrough of the live realm state on the Onyx
+testnet — every number on screen comes from the realm's real `Render`
+output and every transaction hash is real. Narration is an AI voice.
+
+[demo/bartab-demo.mp4](demo/bartab-demo.mp4)
 
 1. Three friends, one dinner bill. Alice creates tab "Bukber" on-chain.
 2. Alice adds Bob and Carol; adds the 900000 ugnot bill, split equal.
@@ -185,8 +220,9 @@ with `Escrow paid out: 900000 ugnot` to the payer.
 ```
 bartab.gno       realm (guarded entrypoints + logic + Render)
 bartab_test.gno  17 unit tests (stdlib only)
-gnomod.toml      module gno.land/r/demo/bartab (placeholder for deploy)
+gnomod.toml      module gno.land/r/g169pu0r6mamx0rv2geqv22g2v5fcgrsn6hqh5x0/bartab (live deploy)
 README.md        this file
+demo/            demo video (bartab-demo.mp4, 89 s, narrated walkthrough of live state)
 LICENSE          MIT
 ```
 
